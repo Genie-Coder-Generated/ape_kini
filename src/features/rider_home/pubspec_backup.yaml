@@ -1,0 +1,21 @@
+dependencies:
+  flutter_bloc: ^9.1.1
+
+  bottom_navigation: ^0.1.1
+  language_translator: ^0.0.8
+  get_it_di_global_variable: ^0.0.8
+
+ # app_widgets:
+   # path: ../../shared/app_widgets
+
+  drawer:
+    path: ../../features/drawer
+  
+  #  add screens
+  
+  delivery:
+    path: ../../features/delivery
+  earning:
+    path: ../../features/earning
+  chat:
+    path: ../../features/chat

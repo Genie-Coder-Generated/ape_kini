@@ -1,0 +1,171 @@
+import 'package:data_parser/extensions/json_parsers/stream_extensions.dart';
+import 'package:firestore_db_impl/data/enums/query_type.dart';
+import 'package:firestore_db_impl/data/modlels/query_parameter.dart';
+import 'package:firestore_db_impl/firestore_db_impl.dart';
+import 'package:flutter/foundation.dart';
+import 'package:review/constants/review_fire_store_path_const.dart';
+import 'i_data_sources/i_review_service_fire_store_data_source.dart';
+
+import '../../../domain/entities/review_entity.dart';
+import '../../models/review_model.dart';
+
+class ReviewServiceFireStoreDataSourceImpl
+    implements IReviewServiceFireStoreDataSource {
+  ReviewServiceFireStoreDataSourceImpl({required this.iFireStoreDbCrudService});
+
+  final IFireStoreDbCrudService iFireStoreDbCrudService;
+
+  @override
+  Future<String?> saveReview({
+    required ReviewModel review,
+    required String shopId,
+    required String productId,
+  }) async {
+    try {
+      final String collectionPath = ReviewFireStorePathConst.reviewCollection(
+        shopId: shopId,
+        productId: productId,
+      );
+
+      final String? reviewId = await iFireStoreDbCrudService.saveDocument(
+        data: review.toJson(),
+        collectionPath: collectionPath,
+        successTxt: 'Review Saved Successfully',
+      );
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | saveReview | reviewId: $reviewId');
+
+      if (reviewId != null) {
+        iFireStoreDbCrudService.updateDocument(
+          data: ReviewModel(id: reviewId).toJson(),
+          collectionPath: collectionPath,
+          id: reviewId,
+        );
+        return reviewId;
+      }
+      return null;
+    } catch (e) {
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | saveReview | Error saving Review: $e');
+      return null;
+    }
+  }
+
+  @override
+  Future<bool> updateReview({
+    required ReviewModel review,
+    required String shopId,
+    required String productId,
+  }) async {
+    try {
+      final String? reviewId = review.id;
+
+      if (reviewId != null) {
+        final String collectionPath = ReviewFireStorePathConst.reviewCollection(
+          shopId: shopId,
+          productId: productId,
+        );
+
+        return await iFireStoreDbCrudService.updateDocument(
+          data: review.toJson(),
+          collectionPath: collectionPath,
+          id: reviewId,
+          successTxt: 'Review updated successfully',
+        );
+      }
+      return false;
+    } catch (e) {
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | updateReview | Error updating Review: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> deleteReview({
+    required String reviewId,
+    required String shopId,
+    required String productId,
+  }) async {
+    try {
+      final String collectionPath = ReviewFireStorePathConst.reviewCollection(
+        shopId: shopId,
+        productId: productId,
+      );
+
+      return await iFireStoreDbCrudService.removeDocument(
+        collectionPath: collectionPath,
+        id: reviewId,
+        successTxt: 'Review deleted successfully',
+      );
+    } catch (e) {
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | deleteReview | Error deleting Review: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<ReviewEntity?> getReview({
+    required String reviewId,
+    required String shopId,
+    required String productId,
+  }) async {
+    try {
+      final String collectionPath = ReviewFireStorePathConst.reviewById(
+        reviewId: reviewId,
+        shopId: shopId,
+        productId: productId,
+      );
+
+      final Map<String, dynamic>? json = await iFireStoreDbCrudService
+          .getDocumentById(collectionPath: collectionPath, id: reviewId);
+
+      return json != null ? ReviewModel.fromJson(json) : null;
+    } catch (e) {
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | getReview | error: $e');
+      return null;
+    }
+  }
+
+  @override
+  Stream<List<ReviewEntity>>? getStreamAllReviews({
+    required String shopId,
+    required String productId,
+  }) {
+    try {
+      final String collectionPath = ReviewFireStorePathConst.reviewCollection(
+        shopId: shopId,
+        productId: productId,
+      );
+
+      List<QueryParameter> queryParameters = getQueryParameters();
+
+      return iFireStoreDbCrudService
+          .getStreamAllDocuments(
+            collectionPath: collectionPath,
+            queryParameters: queryParameters,
+          )
+          .mapToNonNullableModelStream((json) => ReviewModel.fromJson(json));
+    } catch (e) {
+      debugPrint(
+          'ReviewServiceFireStoreDataSourceImpl | getStreamAllReviews | error: $e');
+      return null;
+    }
+  }
+
+// ----- Set FireStore Query Condition --------
+  List<QueryParameter> getQueryParameters() => [
+        QueryParameter(
+          type: QueryType.orderBy,
+          field: 'helpfulCount',
+          value: true,
+        ),
+        QueryParameter(
+          type: QueryType.limit,
+          field: 'limit',
+          value: 20,
+        ),
+      ];
+}

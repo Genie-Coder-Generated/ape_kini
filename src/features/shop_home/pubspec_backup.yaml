@@ -1,0 +1,25 @@
+dependencies:
+  flutter_bloc: ^9.1.1
+
+  bottom_navigation: ^0.1.1
+  language_translator: ^0.0.8
+  get_it_di_global_variable: ^0.0.8
+
+ # app_widgets:
+   # path: ../../shared/app_widgets
+
+  drawer:
+    path: ../../features/drawer
+  
+  #  add screens
+  
+  order:
+    path: ../../features/order
+  customer:
+    path: ../../features/customer
+  shop:
+    path: ../../features/shop
+  chat:
+    path: ../../features/chat
+  my_shop:
+    path: ../../features/my_shop

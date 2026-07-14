@@ -1,0 +1,16 @@
+dependencies:
+
+  drawer:
+    path: ../../features/drawer
+  auth:
+    path: ../../features/auth
+    
+  shop_home:
+    path: ../../features/shop_home
+
+  shop:
+    path: ../../features/shop
+  
+  builder_state: ^0.0.8
+
+  get_it_di_global_variable: ^0.0.8

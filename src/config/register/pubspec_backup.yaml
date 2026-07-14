@@ -1,0 +1,164 @@
+dependencies:
+  purchase_order:
+    path: ../../features/purchase_order
+  product_review:
+    path: ../../features/product_review
+  supplier:
+    path: ../../features/supplier
+  common:
+    path: ../../features/common
+  activity_log:
+    path: ../../features/activity_log
+  admin:
+    path: ../../features/admin
+  chat:
+    path: ../../features/chat
+  message:
+    path: ../../features/message
+  commission_rule:
+    path: ../../features/commission_rule
+  issue:
+    path: ../../features/issue
+  measurement:
+    path: ../../features/measurement
+  unit:
+    path: ../../features/unit
+  payment:
+    path: ../../features/payment
+  payment_transaction:
+    path: ../../features/payment_transaction
+  rider:
+    path: ../../features/rider
+  delivery_history:
+    path: ../../features/delivery_history
+  document:
+    path: ../../features/document
+  earning:
+    path: ../../features/earning
+  shift:
+    path: ../../features/shift
+  shop:
+    path: ../../features/shop
+  branch:
+    path: ../../features/branch
+  batch_loss:
+    path: ../../features/batch_loss
+  cash:
+    path: ../../features/cash
+  delivery:
+    path: ../../features/delivery
+  delivery_item:
+    path: ../../features/delivery_item
+  expense:
+    path: ../../features/expense
+  inventory:
+    path: ../../features/inventory
+  order:
+    path: ../../features/order
+  order_item:
+    path: ../../features/order_item
+  refund_transaction:
+    path: ../../features/refund_transaction
+  revenue:
+    path: ../../features/revenue
+  sell_transaction:
+    path: ../../features/sell_transaction
+  customer:
+    path: ../../features/customer
+  due:
+    path: ../../features/due
+  re_payment:
+    path: ../../features/re_payment
+  inventory_adjustment:
+    path: ../../features/inventory_adjustment
+  payment_ref:
+    path: ../../features/payment_ref
+  product:
+    path: ../../features/product
+  batch:
+    path: ../../features/batch
+  product_revenue:
+    path: ../../features/product_revenue
+  review:
+    path: ../../features/review
+  selling_unit_revenue:
+    path: ../../features/selling_unit_revenue
+  staff:
+    path: ../../features/staff
+  salary:
+    path: ../../features/salary
+  attendance:
+    path: ../../features/attendance
+  subscription:
+    path: ../../features/subscription
+  shop_category:
+    path: ../../features/shop_category
+  product_category:
+    path: ../../features/product_category
+  product_sub_category:
+    path: ../../features/product_sub_category
+  shop_profile:
+    path: ../../features/shop_profile
+  subscription_plan:
+    path: ../../features/subscription_plan
+  system_announcement:
+    path: ../../features/system_announcement
+  user:
+    path: ../../features/user
+  cart:
+    path: ../../features/cart
+  cart_item:
+    path: ../../features/cart_item
+  delivery_address:
+    path: ../../features/delivery_address
+  favourite_shop:
+    path: ../../features/favourite_shop
+  notification:
+    path: ../../features/notification
+  referral:
+    path: ../../features/referral
+  support_ticket:
+    path: ../../features/support_ticket
+  wishlist:
+    path: ../../features/wishlist
+  withdrawal_request:
+    path: ../../features/withdrawal_request
+
+  intro:
+    path: ../../features/intro
+  auth:
+    path: ../../features/auth
+  drawer:
+    path: ../../features/drawer
+
+  theme:
+    path: ../../features/theme
+
+  reusable_tab_bar: ^0.0.6
+
+  image_picker_adapter: ^0.0.8
+
+  navigation_without_context: ^0.0.5
+  theme_setting: ^0.1.2
+  rest_api_impl: ^0.0.9
+  local_data_impl: ^0.0.5
+  image_uploader: ^0.0.9
+  i_tdd: ^0.0.4
+  i_validator: ^1.1.9
+  reusable_editor: ^1.3.6
+  fire_storage_impl: ^0.1.3
+  firestore_db_impl: ^0.0.8
+  location_reader: ^0.0.8
+  # get_it: ^8.2.0
+  get_it_di_global_variable: ^0.0.8
+  hydrated_bloc: ^11.0.0
+  path_provider: ^2.1.6
+  flutter_bloc: ^9.1.1
+  shared_preferences: ^2.5.5
+  firebase_core: ^4.11.0
+  firebase_database: ^12.4.4
+  firebase_messaging: ^16.4.1
+  firebase_app_check: ^0.4.5
+  bottom_navigation: ^0.1.1
+  language_translator: ^0.0.8
+  loading_state: ^0.0.1
